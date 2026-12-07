@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "plugins": [
+    {
+      "id": "qoder",
+      "name": "Qoder OAuth",
+      "description": "Connect Qoder CN / Global personal quota and multi-account pool to CLIProxyAPI without installing the desktop client, featuring cloud browser/QR device login, COSY request signing, dynamic model catalog, quota monitoring, and daily scheduled Credits check-in.",
+      "author": "baize7815",
+      "version": "0.1.0",
+      "repository": "https://github.com/baize7815/cpa-plugin-qoder-oauth",
+      "logo": "https://raw.githubusercontent.com/baize7815/cpa-plugin-qoder-oauth/main/assets/icon.png",
+      "homepage": "https://github.com/baize7815/cpa-plugin-qoder-oauth",
+      "license": "MIT",
+      "tags": [
+        "Provider",
+        "OAuth",
+        "Qoder",
+        "Quota",
+        "CheckIn"
+      ],
+      "install": {
+        "type": "github-release"
+      },
+      "locales": {
+        "zh-CN": {
+          "name": "Qoder OAuth（多账号轮询 & 每日自动签到）",
+          "description": "免安装桌面客户端，通过云端扫码/网页授权或 PAT 将 Qoder 中国版（qoder.com.cn）/ 国际版个人额度与多账号池接入 CLIProxyAPI，支持动态模型列表、Credits 额度监控与每日定时自动签到领积分。",
+          "tags": [
+            "提供商",
+            "Qoder",
+            "OAuth",
+            "多账号轮询",
+            "自动签到"
+          ]
+        }
+      }
+    }
+  ]
+}

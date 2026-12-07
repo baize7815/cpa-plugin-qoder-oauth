@@ -1,0 +1,9 @@
+bin/
+out/
+*.dll
+*.so
+*.dylib
+*.h
+*.zip
+checksums.txt
+.DS_Store
