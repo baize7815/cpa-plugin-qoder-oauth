@@ -6,7 +6,7 @@
       "name": "Qoder OAuth",
       "description": "Connect Qoder CN / Global personal quota and multi-account pool to CLIProxyAPI without installing the desktop client, featuring cloud browser/QR device login, COSY request signing, dynamic model catalog, quota monitoring, and daily scheduled Credits check-in.",
       "author": "baize7815",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "repository": "https://github.com/baize7815/cpa-plugin-qoder-oauth",
       "logo": "https://raw.githubusercontent.com/baize7815/cpa-plugin-qoder-oauth/main/assets/icon.png",
       "homepage": "https://github.com/baize7815/cpa-plugin-qoder-oauth",
@@ -24,44 +24,44 @@
           {
             "goos": "darwin",
             "goarch": "amd64",
-            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_darwin_amd64.zip",
-            "sha256": "aede1a3915a3295eeb8db06ab3c29783f3a25eab34cf8f9caa0a86cb99955ec8",
-            "size": 2879165
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.1/qoder_0.1.1_darwin_amd64.zip",
+            "sha256": "390ff605e4946239cf629a16ffe6da9301106dfc27f680c15b2423995d80c5b3",
+            "size": 2881844
           },
           {
             "goos": "darwin",
             "goarch": "arm64",
-            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_darwin_arm64.zip",
-            "sha256": "d97a79a673a68eec81e5f5a984bc0841011aa0695f75cd651ed09e2b006fc957",
-            "size": 2686740
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.1/qoder_0.1.1_darwin_arm64.zip",
+            "sha256": "4b0392e0d2fd781a4e3843a6ca00c4ab031bf4cf53cd60b521b3139b6dc091bc",
+            "size": 2687023
           },
           {
             "goos": "linux",
             "goarch": "amd64",
-            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_linux_amd64.zip",
-            "sha256": "969ce3b642b5e537b23a8f55b6b28e6f0f3abb31ce1a03b18cf8cf3380eafcba",
-            "size": 3045249
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.1/qoder_0.1.1_linux_amd64.zip",
+            "sha256": "2942adcb46cb6d2a7c14f24787e6fd328896090856d4d3c8814420552823710a",
+            "size": 3044638
           },
           {
             "goos": "linux",
             "goarch": "arm64",
-            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_linux_arm64.zip",
-            "sha256": "b051854544331bac5240d57bb8d87c6b9930baa5dd0a091ff41dfb87cd04eec2",
-            "size": 2790772
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.1/qoder_0.1.1_linux_arm64.zip",
+            "sha256": "63823e087b14144a7c6747dfd23e7805793dbd7b3b96b5aff23d2dae6a181fae",
+            "size": 2789110
           },
           {
             "goos": "windows",
             "goarch": "amd64",
-            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_windows_amd64.zip",
-            "sha256": "2c545811ae724ac83a0f2857d18925cff8223243068f65d6dd0a02cdc74aeeee",
-            "size": 2953628
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.1/qoder_0.1.1_windows_amd64.zip",
+            "sha256": "3abc02d76e98c1fda4ede4fb7e224a0b8193ddf0e14af4ccedb0d951646582f0",
+            "size": 2953479
           },
           {
             "goos": "windows",
             "goarch": "arm64",
-            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_windows_arm64.zip",
-            "sha256": "a09e9146fc1dfc6edcfc2500bc7fe4011c5b57e8dab36a6176b5958936cccdce",
-            "size": 2654332
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.1/qoder_0.1.1_windows_arm64.zip",
+            "sha256": "11f0f51bef371cf4a7aa41f3b2c8f4a710976bcbc185c25dbffaa28c8e132abe",
+            "size": 2654536
           }
         ]
       },
