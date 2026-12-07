@@ -370,7 +370,7 @@ th{color:var(--muted);font-weight:500}
 <div class="top">
   <div><h1>Qoder OAuth 多账号池 & 每日签到</h1><div class="muted" style="font-size:12px">无需安装桌面端 · 云端浏览器授权自动取票 · 多账号自动轮询与容灾切号</div></div>
   <div style="display:flex;gap:8px;align-items:center">
-    <span class="badge" id="ver">v0.1.0</span>
+    <span class="badge" id="ver">v0.1.1</span>
     <button onclick="loadState()">刷新数据</button>
     <button class="pri" onclick="triggerCheckin('')">立即签到全部账号</button>
   </div>
@@ -378,7 +378,8 @@ th{color:var(--muted);font-weight:500}
 
 <div id="authBox" class="card" style="display:none">
   <div class="label">CPA 管理密钥（Management Key）</div>
-  <div style="display:flex;gap:8px;margin-top:8px"><input id="mgmtKey" style="flex:1" type="password" placeholder="输入 CPA config.yaml 中的 remote-management.secret-key"><button class="pri" onclick="saveKey()">连接</button></div>
+  <div style="display:flex;gap:8px;margin-top:8px"><input id="mgmtKey" style="flex:1" type="password" placeholder="输入 CPA config.yaml 中的 remote-management.secret-key"><button id="connectBtn" class="pri" onclick="saveKey()">连接</button></div>
+  <div id="authError" class="err" style="font-size:12px;margin-top:6px"></div>
 </div>
 
 <div class="grid">
@@ -431,9 +432,13 @@ th{color:var(--muted);font-weight:500}
 <div id="toast" class="muted" style="font-size:12px"></div>
 </div>
 <script>
-const KEY_NAMES=['cli-proxy-auth','managementKey','management_key','management-key','cpa_qoder_key'];
+const KEY_NAMES=['cli-proxy-auth','managementKey','management_key','management-key'];
 let pollTimer=null;
+let activeKey='';
 function getKey(){
+  if(activeKey)return activeKey;
+  const saved=localStorage.getItem('cpa_qoder_key');
+  if(saved)return saved;
   for(const n of KEY_NAMES){
     const v=localStorage.getItem(n)||sessionStorage.getItem(n);
     if(!v)continue;
@@ -442,10 +447,26 @@ function getKey(){
   }
   return '';
 }
-function saveKey(){
+async function saveKey(){
   const v=document.getElementById('mgmtKey').value.trim();
-  if(v)localStorage.setItem('cpa_qoder_key',v);
-  loadState();
+  const error=document.getElementById('authError');
+  const button=document.getElementById('connectBtn');
+  if(!v){error.textContent='请输入 CPA 管理密钥';return;}
+  activeKey=v;
+  button.disabled=true;button.textContent='连接中…';error.textContent='';
+  try{
+    const d=await api('state');
+    localStorage.setItem('cpa_qoder_key',v);
+    document.getElementById('mgmtKey').value='';
+    renderState(d);
+    document.getElementById('toast').textContent='已连接 CPA';
+  }catch(e){
+    activeKey='';
+    document.getElementById('authBox').style.display='block';
+    error.textContent=e.message||'连接失败';
+  }finally{
+    button.disabled=false;button.textContent='连接';
+  }
 }
 async function api(path,method='GET',body=null){
   const k=getKey();
@@ -453,15 +474,23 @@ async function api(path,method='GET',body=null){
   if(k){headers['Authorization']='Bearer '+k;headers['X-Management-Key']=k;}
   if(body)headers['Content-Type']='application/json';
   const r=await fetch('/v0/management/qoder/api/'+path,{method,headers,body:body?JSON.stringify(body):null});
-  if(r.status===401||r.status===403){document.getElementById('authBox').style.display='block';throw new Error('需要填写 CPA 管理密钥');}
+  if(r.status===401||r.status===403){document.getElementById('authBox').style.display='block';document.getElementById('authError').textContent='管理密钥无效或 CPA 未授权此请求';throw new Error('CPA 拒绝了管理密钥（HTTP '+r.status+'）');}
+  if(!r.ok)throw new Error('CPA 请求失败（HTTP '+r.status+'）');
+  const d=await r.json();
+  if(d.error)throw new Error(typeof d.error==='string'?d.error:(d.error.message||'CPA 返回错误'));
   document.getElementById('authBox').style.display='none';
-  return await r.json();
+  return d;
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadState(){
   try{
     const d=await api('state');
-    document.getElementById('ver').textContent='v'+(d.version||'0.1.0');
+    renderState(d);
+    document.getElementById('toast').textContent='';
+  }catch(e){document.getElementById('toast').textContent=e.message;}
+}
+function renderState(d){
+    document.getElementById('ver').textContent='v'+(d.version||'0.1.1');
     document.getElementById('mAccounts').textContent=(d.active_accounts??0)+' / '+((d.accounts||[]).length);
     document.getElementById('mCredits').textContent=(d.pool_credits??0).toFixed(2);
     document.getElementById('mModels').textContent=(d.models||[]).length;
@@ -485,7 +514,6 @@ async function loadState(){
       }).join('');
     }
     document.getElementById('modelTags').innerHTML=(d.models||[]).map(m=>'<span class="tag">'+esc(m)+'</span>').join('');
-  }catch(e){document.getElementById('toast').textContent=e.message;}
 }
 async function startWebLogin(){
   try{

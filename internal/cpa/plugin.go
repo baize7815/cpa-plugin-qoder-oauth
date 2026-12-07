@@ -12,7 +12,7 @@ import (
 
 const (
 	ProviderID     = "qoder"
-	Version        = "0.1.0"
+	Version        = "0.1.1"
 	DefaultLogoURL = "https://raw.githubusercontent.com/baize7815/cpa-plugin-qoder-oauth/main/assets/icon.png"
 )
 
