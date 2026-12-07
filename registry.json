@@ -19,7 +19,51 @@
         "CheckIn"
       ],
       "install": {
-        "type": "github-release"
+        "type": "direct",
+        "artifacts": [
+          {
+            "goos": "darwin",
+            "goarch": "amd64",
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_darwin_amd64.zip",
+            "sha256": "aede1a3915a3295eeb8db06ab3c29783f3a25eab34cf8f9caa0a86cb99955ec8",
+            "size": 2879165
+          },
+          {
+            "goos": "darwin",
+            "goarch": "arm64",
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_darwin_arm64.zip",
+            "sha256": "d97a79a673a68eec81e5f5a984bc0841011aa0695f75cd651ed09e2b006fc957",
+            "size": 2686740
+          },
+          {
+            "goos": "linux",
+            "goarch": "amd64",
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_linux_amd64.zip",
+            "sha256": "969ce3b642b5e537b23a8f55b6b28e6f0f3abb31ce1a03b18cf8cf3380eafcba",
+            "size": 3045249
+          },
+          {
+            "goos": "linux",
+            "goarch": "arm64",
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_linux_arm64.zip",
+            "sha256": "b051854544331bac5240d57bb8d87c6b9930baa5dd0a091ff41dfb87cd04eec2",
+            "size": 2790772
+          },
+          {
+            "goos": "windows",
+            "goarch": "amd64",
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_windows_amd64.zip",
+            "sha256": "2c545811ae724ac83a0f2857d18925cff8223243068f65d6dd0a02cdc74aeeee",
+            "size": 2953628
+          },
+          {
+            "goos": "windows",
+            "goarch": "arm64",
+            "url": "https://github.com/baize7815/cpa-plugin-qoder-oauth/releases/download/v0.1.0/qoder_0.1.0_windows_arm64.zip",
+            "sha256": "a09e9146fc1dfc6edcfc2500bc7fe4011c5b57e8dab36a6176b5958936cccdce",
+            "size": 2654332
+          }
+        ]
       },
       "locales": {
         "zh-CN": {
